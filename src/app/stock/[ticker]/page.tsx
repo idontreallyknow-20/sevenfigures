@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: { ticker: string } 
   const security = ticker ? await getSecurity(ticker) : null
   if (!security) return { title: 'Ticker not found', robots: { index: false } }
   const title = `${security.ticker} (${security.name}) research notes`
-  const description = `${security.name} (${security.ticker}) on sevenfigures: live price, key metrics, a seven-dimension conviction score and the investment thesis.`
+  const description = `${security.name} (${security.ticker}) on sevenfigures: price chart, key metrics, a seven-dimension conviction score and the written thesis. Personal research, not investment advice.`
   return pageMetadata({ title, description, path: `/stock/${security.ticker}` })
 }
 
@@ -30,11 +30,10 @@ export default async function StockPage({ params }: { params: { ticker: string }
   const security = await getSecurity(ticker)
   if (!security) notFound()
 
-  const [scoreRes, thesisRes, qualityRes, journalRes] = await Promise.all([
+  const [scoreRes, thesisRes, qualityRes] = await Promise.all([
     supabase.from('scores').select('*').eq('ticker', ticker).maybeSingle(),
     supabase.from('theses').select('*').eq('ticker', ticker).maybeSingle(),
     supabase.from('quality_scores').select('*').eq('ticker', ticker).maybeSingle(),
-    supabase.from('journal').select('*').eq('ticker', ticker).order('created_at', { ascending: false }).limit(5),
   ])
 
   const score = scoreRes.data ?? SEED_SCORES[ticker] ?? null
@@ -47,7 +46,6 @@ export default async function StockPage({ params }: { params: { ticker: string }
       score={score}
       thesis={thesisRes.data}
       quality={quality}
-      recentJournal={journalRes.data ?? []}
       total={total}
       tier={computeTier(total)}
       demoPrices={!hasLiveData}

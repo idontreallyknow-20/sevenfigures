@@ -4,7 +4,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://myportfoli
 export const SITE_NAME = 'sevenfigures'
 export const SITE_TAGLINE = 'stock research tracker by Joseph Leung'
 export const SITE_DESCRIPTION =
-  'sevenfigures is a stock research and portfolio tracker built by Joseph Leung, a student founder in Richmond Hill, Ontario. Score stocks on seven dimensions, write a thesis, and keep an honest decision journal.'
+  'A stock research tracker built by Joseph Leung. Score stocks on seven dimensions, write down the thesis, and keep an honest journal of every decision.'
 
 export const AUTHOR = {
   name: 'Joseph Leung',

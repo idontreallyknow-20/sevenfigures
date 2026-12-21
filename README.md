@@ -32,6 +32,8 @@ On Vercel, add the same variables under Project Settings, then redeploy.
 
 > The app has no login. Anyone with the URL can see and edit what's in the database, so keep the URL private or add auth and row-level security before storing anything sensitive.
 
+Scores and notes in the app are personal opinions, not investment advice.
+
 ## Stack
 
 Next.js 14 (App Router), TypeScript, Tailwind, Supabase, Recharts, Finnhub and Alpaca.

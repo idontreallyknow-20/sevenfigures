@@ -19,8 +19,8 @@ const DIMENSIONS = [
 ]
 
 const TIERS = [
-  ['Core', '26 and up', 'High conviction. Worth sizing up.'],
-  ['Buyable', '21 to 25', 'Good risk and reward.'],
+  ['Core', '26 and up', 'Highest conviction in my own research.'],
+  ['Buyable', '21 to 25', 'Scores well, with some open questions.'],
   ['Watch', '17 to 20', 'Interesting, not ready.'],
   ['Pass', '16 or less', 'Not there yet.'],
 ]
@@ -77,7 +77,7 @@ export default function AboutPage() {
       <section aria-labelledby="features" className="mb-10">
         <h2 id="features" className={H2}>What&apos;s inside</h2>
         <ul className="font-serif text-base leading-relaxed space-y-2" style={{ color: 'var(--ink-muted)' }}>
-          <li><Link href="/" className="link">Watchlist</Link>: every name with live prices, a 30-day sparkline, score and tier.</li>
+          <li><Link href="/" className="link">Watchlist</Link>: every name with its price, a 30-day sparkline, score and tier.</li>
           <li><strong className="font-medium" style={{ color: 'var(--ink)' }}>Stock pages</strong>: price chart, key metrics, conviction score, quality radar, thesis and risks.</li>
           <li><Link href="/portfolio" className="link">Portfolio</Link>: open positions with P&amp;L, weights and allocation by theme.</li>
           <li><Link href="/journal" className="link">Journal</Link>: every buy, sell and hold, with conviction and the reasoning at the time.</li>
@@ -101,9 +101,6 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>
-        Scores and notes here are personal opinions, not investment advice. Prices can be delayed or simulated.
-      </p>
     </main>
   )
 }
