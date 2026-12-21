@@ -38,16 +38,16 @@ interface Props {
   score: Score | null
   thesis: Thesis | null
   quality: QualityScore
-  recentJournal: JournalEntry[]
   total: number
   tier: Tier
   demoPrices: boolean
 }
 
-export function StockDetailClient({ security, score, thesis, quality, recentJournal, total, tier, demoPrices }: Props) {
+export function StockDetailClient({ security, score, thesis, quality, total, tier, demoPrices }: Props) {
   const [quote, setQuote] = useState<QuoteData | null>(null)
   const [bars, setBars] = useState<{ date: string; close: number }[] | null>(null)
   const [metrics, setMetrics] = useState<Metrics | null>(null)
+  const [recentJournal, setRecentJournal] = useState<JournalEntry[] | null>(null)
   const [isDemo, setIsDemo] = useState(demoPrices)
 
   useEffect(() => {
@@ -67,6 +67,12 @@ export function StockDetailClient({ security, score, thesis, quality, recentJour
       .then(r => r.json())
       .then(d => setMetrics(d.metrics ?? null))
       .catch(() => {})
+    // The journal is noindex. Loading it from /api/ (disallowed in robots.txt) keeps
+    // its entries out of this page's indexed text.
+    fetch(`/api/journal?ticker=${security.ticker}`)
+      .then(r => r.json())
+      .then(d => setRecentJournal(d.entries ?? []))
+      .catch(() => setRecentJournal([]))
   }, [security.ticker, demoPrices])
 
   const chg = quote?.changePercent ?? 0
@@ -205,7 +211,9 @@ export function StockDetailClient({ security, score, thesis, quality, recentJour
             {/* Recent journal */}
             <div className="p-4" style={{ border: '0.5px solid var(--border)' }}>
               <div className="text-xs uppercase tracking-wider mb-3" style={{ color: 'var(--ink-faint)' }}>Recent decisions</div>
-              {recentJournal.length === 0 ? (
+              {recentJournal === null ? (
+                <div className="skeleton h-4 w-32" />
+              ) : recentJournal.length === 0 ? (
                 <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>No entries yet.</p>
               ) : (
                 <div className="space-y-3">

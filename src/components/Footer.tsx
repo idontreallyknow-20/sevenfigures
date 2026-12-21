@@ -16,6 +16,9 @@ export function Footer() {
           <li><a href={AUTHOR.repo} className="link">Source</a></li>
         </ul>
       </div>
+      <p className="max-w-7xl mx-auto px-4 sm:px-6 pb-6 text-xs" style={{ color: 'var(--ink-faint)' }}>
+        Scores and notes here are personal opinions, not investment advice. Prices can be delayed or simulated.
+      </p>
     </footer>
   )
 }
