@@ -8,7 +8,6 @@ export function Footer() {
         <p>
           Built by{' '}
           <a href={AUTHOR.hub} rel="author" className="link">Joseph Leung</a>
-          {' '}in Richmond Hill, Ontario.
         </p>
         <ul className="flex flex-wrap gap-x-4 gap-y-1">
           <li><Link href="/about" className="link">About</Link></li>

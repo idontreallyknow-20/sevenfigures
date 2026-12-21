@@ -8,7 +8,6 @@ export const SITE_DESCRIPTION =
 
 export const AUTHOR = {
   name: 'Joseph Leung',
-  fullName: 'Joseph Wah Sing Leung',
   hub: 'https://josephleung-site.vercel.app',
   github: 'https://github.com/idontreallyknow-20',
   repo: 'https://github.com/idontreallyknow-20/sevenfigures',
@@ -19,19 +18,6 @@ export const AUTHOR = {
 // Same @id the hub site uses, so search engines merge both into one entity.
 const PERSON_ID = `${AUTHOR.hub}/#joseph`
 
-const SAME_AS = [
-  'https://dailybriefhq.com/about',
-  AUTHOR.dailyBrief,
-  'https://ratings.fide.com/profile/2636654',
-  'https://www.chess.ca/en/ratings/p/?id=167606',
-  'https://www.chess.com/member/squeakycrab',
-  'https://lichess.org/@/BigTrustedCrabby',
-  'https://lichess.org/@/UltraAddict2010',
-  'https://www.linkedin.com/in/joseph-leung-21b3473bb/',
-  AUTHOR.github,
-  AUTHOR.nerfchess,
-]
-
 export function structuredData() {
   return {
     '@context': 'https://schema.org',
@@ -40,16 +26,7 @@ export function structuredData() {
         '@type': 'Person',
         '@id': PERSON_ID,
         name: AUTHOR.name,
-        alternateName: [AUTHOR.fullName, 'Wah Sing Leung'],
         url: AUTHOR.hub,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Richmond Hill',
-          addressRegion: 'ON',
-          addressCountry: 'CA',
-        },
-        knowsAbout: ['Investing', 'Stock research', 'Chess', 'Startups'],
-        sameAs: SAME_AS,
       },
       {
         '@type': 'WebSite',

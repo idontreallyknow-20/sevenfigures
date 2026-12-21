@@ -4,7 +4,7 @@ import { AUTHOR, pageMetadata } from '@/lib/site'
 
 const title = 'About sevenfigures | Joseph Leung’s stock research tracker'
 const description =
-  'How sevenfigures scores stocks on seven dimensions, and who built it: Joseph Leung, a student founder and retired national-level chess player from Richmond Hill, Ontario.'
+  'How sevenfigures scores stocks on seven dimensions, and who built it: Joseph Leung. Personal research notes, not investment advice.'
 
 export const metadata: Metadata = pageMetadata({ title, description, path: '/about', absoluteTitle: true })
 
@@ -88,15 +88,12 @@ export default function AboutPage() {
       <section aria-labelledby="builder" className="mb-10">
         <h2 id="builder" className={H2}>Who built it</h2>
         <p className={`${P} mb-4`} style={{ color: 'var(--ink)' }}>
-          sevenfigures was built by <a href={AUTHOR.hub} rel="author" className="link">Joseph Leung</a> (full
-          name Joseph Wah Sing Leung), a Grade 11 student in Richmond Hill, Ontario. He&apos;s a retired
-          national-level chess player, writes the <a href={AUTHOR.dailyBrief} className="link">Daily Brief HQ</a> newsletter
-          on economics and AI, and made <a href={AUTHOR.nerfchess} className="link">NerfChess</a>, a free browser
-          chess variant.
+          sevenfigures was built by <a href={AUTHOR.hub} rel="author" className="link">Joseph Leung</a>. He also
+          writes the <a href={AUTHOR.dailyBrief} className="link">Daily Brief HQ</a> newsletter on economics and AI, and
+          made <a href={AUTHOR.nerfchess} className="link">NerfChess</a>, a free browser chess variant.
         </p>
         <p className={P} style={{ color: 'var(--ink-muted)' }}>
-          He&apos;s aiming for Rotman Commerce at the University of Toronto, then building startups. This tracker is
-          how he learns to think about businesses the way an investor would. More of his projects are on{' '}
+          This tracker is how he learns to think about businesses the way an investor would. More of his projects are on{' '}
           <a href={AUTHOR.hub} className="link">his website</a> and <a href={AUTHOR.github} className="link">GitHub</a>.
         </p>
       </section>

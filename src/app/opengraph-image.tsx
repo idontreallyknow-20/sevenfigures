@@ -18,7 +18,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, color: '#5a5750', borderTop: '1px solid rgba(33,31,27,0.2)', paddingTop: 24 }}>
           <span>Built by Joseph Leung</span>
-          <span>Richmond Hill, Ontario</span>
+          <span>Personal research, not investment advice</span>
         </div>
       </div>
     ),
